@@ -2,72 +2,99 @@
 
 ## Project info
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+**URL**: https://altscore.netlify.app/
 
-## How can I edit this code?
+# AltScore — Fair Future
 
-There are several ways of editing your application.
+A compact frontend for assessing and visualizing fairness-aware credit scoring. This repo contains a Vite + React + TypeScript UI that demonstrates score computation, bank-level interpretations, peer comparisons, and an AI-assisted diagnostics panel.
 
-**Use Lovable**
+## Features
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+- Fairness-oriented score visualization with gauges and factor cards
+- Bank visibility and interpretation panels
+- Peer comparison cards for benchmarked insight
+- AI diagnostics helper for explanation and recommendations
+- Fully componentized UI with Tailwind CSS and small, testable utilities
 
-Changes made via Lovable will be committed automatically to this repo.
+## Tech stack
 
-**Use your preferred IDE**
+- Vite
+- React + TypeScript
+- Tailwind CSS
+- Vitest for unit tests
+- Optional: Bun (repo includes `bun.lockb`)
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+## Quickstart
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+Install dependencies (npm):
 
-Follow these steps:
+```bash
+npm install
+```
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+Run development server:
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+```bash
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+Build for production:
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+```bash
+npm run build
+```
 
-**Use GitHub Codespaces**
+Preview production build:
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+```bash
+npm run preview
+```
 
-## What technologies are used for this project?
+Run tests:
 
-This project is built with:
+```bash
+npm test
+```
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+If you use `pnpm` or `bun`, replace the install/run commands accordingly (`pnpm install`, `bun install`, etc.).
 
-## How can I deploy this project?
+## Project structure
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
+- `src/` — application source
+	- `components/` — UI components (cards, gauges, forms, panels)
+	- `lib/` — core helpers and scoring logic (`creditScoring.ts`, `aiAnalyst.ts`)
+	- `pages/` — top-level routes
+	- `test/` — unit tests and test setup
+- `public/` — static assets
+- `vite.config.ts`, `tsconfig.json`, `package.json` — project config
 
-## Can I connect a custom domain to my Lovable project?
+Key components:
 
-Yes, you can!
+- `components/AssessmentForm.tsx` — the input form for assessment
+- `components/ResultsPanel.tsx` — displays computed score and explanations
+- `components/BankInterpretations.tsx` — bank-specific interpretation text
+- `components/AIDiagnostics.tsx` — AI-driven diagnostics and suggestions
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+## Development notes
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+- Keep scoring logic inside `src/lib/creditScoring.ts` so it remains testable and framework-agnostic.
+- UI components live in `src/components/` and small primitives in `src/components/ui/`.
+- Use Tailwind utility classes and the existing `index.css` / `App.css` for styles.
+
+## Testing
+
+This project uses Vitest. Run `npm test` to execute unit tests in `src/test`.
+
+## Contributing
+
+1. Fork the repo and create a topic branch
+2. Implement features or fixes; add tests where applicable
+3. Open a PR with a short description and testing notes
+
+## License
+
+This repository does not include a license file. Add `LICENSE` if you intend to make the project open-source.
+
+---
+
+Updated README for developer onboarding and usage. If you'd like, I can add badges, a screenshot, or tailor the install commands to `pnpm` or `bun`.
